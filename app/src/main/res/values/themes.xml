@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.NowMemo" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.NowMemo" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101016</item>
+        <item name="android:colorAccent">#8B7CF6</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+    </style>
 </resources>
