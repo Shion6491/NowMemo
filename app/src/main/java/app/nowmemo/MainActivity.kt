@@ -49,7 +49,7 @@ class MainActivity : Activity() {
             setOnClickListener {
                 runCatching {
                     startActivity(
-                        Intent(Settings.ACTION_MANAGE_APP_PROMOTED_NOTIFICATIONS)
+                        Intent("android.settings.MANAGE_APP_PROMOTED_NOTIFICATIONS")
                             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
                     )
                 }.onFailure {
@@ -113,7 +113,9 @@ class MainActivity : Activity() {
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setOngoing(true)
-            .setRequestPromotedOngoing(true)
+            .addExtras(android.os.Bundle().apply {
+                putBoolean("android.requestPromotedOngoing", true)
+            })
             .setShortCriticalText(title.take(12))
             .setContentIntent(openIntent)
             .setOnlyAlertOnce(true)
